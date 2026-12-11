@@ -1,0 +1,5 @@
+@extends('sales.base')
+@section('page-title','Pengaturan')
+@section('sales')
+<h1>Pengaturan Sistem</h1><form class="sale-panel" method="POST" enctype="multipart/form-data" action="{{ route('admin.settings.update') }}">@csrf @method('PUT') @foreach(['store_name'=>'Nama kafe','tagline'=>'Tagline','address'=>'Alamat','phone'=>'Telepon','email'=>'Email','receipt_footer'=>'Footer struk'] as $key=>$label)<label>{{ $label }}<input name="{{ $key }}" value="{{ old($key,$setting->$key) }}" @required(in_array($key,['store_name','tagline','receipt_footer']))></label>@endforeach @foreach(['logo'=>'Logo','qris_image'=>'QRIS merchant asli'] as $key=>$label)<label>{{ $label }}<input type="file" name="{{ $key }}" accept="image/png,image/jpeg,image/webp"></label>@if($setting->$key)<img class="qr" src="{{ asset('storage/'.$setting->$key) }}" alt="{{ $label }}">@endif @endforeach<p>QRIS statis hanya ditampilkan untuk scan pelanggan. Kasir wajib memeriksa pembayaran secara manual.</p><button class="sale-btn">Simpan pengaturan</button></form>
+@endsection

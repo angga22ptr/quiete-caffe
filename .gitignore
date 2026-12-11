@@ -1,0 +1,37 @@
+*.log
+*.sql
+.DS_Store
+
+# Environment dan keamanan
+.env
+.env.*
+!.env.example
+/auth.json
+/storage/*.key
+
+# IDE dan editor
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+
+# Dependencies
+/node_modules
+/vendor
+
+# Laravel
+/public/build
+/public/hot
+/public/storage
+/storage/pail
+
+# Homestead
+Homestead.json
+Homestead.yaml
+
+# Windows
+Thumbs.db

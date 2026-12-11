@@ -1,0 +1,17 @@
+QUIETE CAFFE — revisi Admin & Kasir
+1. Backup folder dan database lama. Ekstrak ZIP ke folder baru, misalnya C:\xampp\htdocs\quiete-caffe-revisi. Jangan menimpa backup.
+2. Jalankan Apache/MySQL XAMPP. Jika database db_quiete_caffe sudah ada, gunakan database tersebut dan jangan impor ulang. Untuk database kosong, buat db_quiete_caffe lalu impor database/db_quiete_caffe.sql melalui phpMyAdmin.
+3. Buka terminal pada folder project. Jalankan:
+   Copy-Item .env.example .env
+   composer install
+   php artisan key:generate
+   php artisan migrate
+   php artisan storage:link
+   php artisan optimize:clear
+   php artisan serve
+4. Buka http://127.0.0.1:8000. Gunakan akun lama. Akun bawaan seeder: admin@quietecaffe.com / Admin123! dan kasir@quietecaffe.com / Kasir123! (ubah password setelah login jika masih bawaan).
+5. Admin > Pengaturan: unggah logo dan QRIS merchant asli bila tersedia. QRIS statis, transfer, e-wallet dan EDC memerlukan pemeriksaan pembayaran eksternal oleh kasir. Tidak ada gateway, VA otomatis, atau webhook. Jangan mengonfirmasi jika dana belum diterima.
+6. Kasir > POS: pilih produk atau scan kode yang cocok dengan kolom code memakai scanner keyboard, isi keranjang, pilih pembayaran. Tunai menghitung kembalian. Digital wajib konfirmasi dan referensi. Stok dan transaksi disimpan dalam satu transaksi DB. Cetak struk melalui browser.
+7. Admin > Laporan: filter tanggal/metode, ekspor CSV yang dapat dibuka Excel, atau cetak halaman ke PDF. Bukan XLSX atau PDF server-side; PDF mencetak halaman aktif.
+8. Pengujian wajib di XAMPP: login kedua role, CRUD pengguna, transaksi tunai, penolakan stok kurang, pembayaran digital manual, stok berkurang, riwayat kasir/admin, laporan dan cetak. Pemeriksaan lokal hanya sintaks PHP/Blade dan daftar route; runtime DB belum diuji karena lingkungan pemeriksaan tidak memiliki driver PDO MySQL/SQLite, DOM dan mbstring.
+9. Belum tersedia: gateway sandbox/production, QR dinamis, laporan shift, kamera pemindai barcode, export XLSX/PDF server-side. Jangan gunakan sebagai sistem produksi sebelum pengujian dan pengamanan.
